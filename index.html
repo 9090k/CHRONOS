@@ -1,0 +1,726 @@
+
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CHRONOS | Art, History & Culture</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <a href="#" class="logo">CHRONOS<span>.</span></a>
+
+        <nav>
+            <a href="#about">About</a>
+            <a href="#explore">Esplora</a>
+            <a href="#monuments">Monumenti</a>
+            <a href="#museums">Musei</a>
+            <a href="#exhibitions">Mostre</a>
+            <a href="#news">News</a>
+        </nav>
+
+        <button id="language-button" class="language-button">
+            IT / EN
+        </button>
+
+    </header>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-background"></div>
+
+        <div class="hero-content">
+
+            <p class="eyebrow">
+                ART · HISTORY · CULTURE
+            </p>
+
+            <h1
+                data-it="Ogni luogo ha una storia."
+                data-en="Every place has a story."
+            >
+                Ogni luogo ha una storia.
+            </h1>
+
+            <p
+                class="hero-description"
+                data-it="Un viaggio attraverso i monumenti, i musei e le meraviglie culturali del mondo."
+                data-en="A journey through the monuments, museums and cultural wonders of the world."
+            >
+                Un viaggio attraverso i monumenti, i musei e le
+                meraviglie culturali del mondo.
+            </p>
+
+            <a href="#explore" class="primary-button"
+               data-it="Inizia a esplorare"
+               data-en="Start exploring">
+                Inizia a esplorare
+            </a>
+
+        </div>
+
+        <div class="hero-bottom">
+            <span>CHRONOS — CULTURAL ATLAS</span>
+            <span>DISCOVER THE WORLD</span>
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section id="about" class="section about">
+
+        <div class="about-grid">
+
+            <div>
+                <p class="section-label">ABOUT CHRONOS</p>
+
+                <h2
+                    data-it="La cultura non ha confini."
+                    data-en="Culture has no boundaries."
+                >
+                    La cultura non ha confini.
+                </h2>
+            </div>
+
+            <p
+                data-it="CHRONOS nasce con l'obiettivo di rendere l'arte e la cultura accessibili a tutti. Attraverso una piattaforma interattiva è possibile scoprire monumenti, musei e luoghi che hanno segnato la storia dell'umanità. Un atlante culturale pensato per esplorare, conoscere e lasciarsi ispirare."
+                data-en="CHRONOS was created to make art and culture accessible to everyone. Through an interactive platform, visitors can discover monuments, museums and places that have shaped human history. A cultural atlas designed to explore, learn and be inspired."
+            >
+                CHRONOS nasce con l'obiettivo di rendere l'arte e la
+                cultura accessibili a tutti. Attraverso una piattaforma
+                interattiva è possibile scoprire monumenti, musei e
+                luoghi che hanno segnato la storia dell'umanità.
+                Un atlante culturale pensato per esplorare, conoscere
+                e lasciarsi ispirare.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAPPA -->
+
+    <section id="explore" class="section map-section">
+
+        <div class="section-heading">
+
+            <h2
+                data-it="Esplora il mondo."
+                data-en="Explore the world."
+            >
+                Esplora il mondo.
+            </h2>
+
+            <span>01 / MAP</span>
+
+        </div>
+
+        <p
+            class="section-description"
+            data-it="Scopri i monumenti e i musei più importanti d'Europa attraverso la nostra mappa interattiva."
+            data-en="Discover Europe's most important monuments and museums through our interactive map."
+        >
+            Scopri i monumenti e i musei più importanti d'Europa
+            attraverso la nostra mappa interattiva.
+        </p>
+
+        <div class="map-controls">
+
+            <input
+                type="text"
+                id="search-input"
+                placeholder="Cerca un monumento, una città..."
+            >
+
+            <button class="filter active" data-filter="all">
+                Tutti
+            </button>
+
+            <button class="filter" data-filter="monument">
+                Monumenti
+            </button>
+
+            <button class="filter" data-filter="museum">
+                Musei
+            </button>
+
+        </div>
+
+        <div id="map"></div>
+
+        <p class="map-note">
+            CHRONOS CULTURAL MAP — EUROPE
+        </p>
+
+    </section>
+
+
+    <!-- MONUMENTI -->
+
+    <section id="monuments" class="section content-section">
+
+        <div class="section-heading">
+
+            <h2
+                data-it="Monumenti iconici."
+                data-en="Iconic monuments."
+            >
+                Monumenti iconici.
+            </h2>
+
+            <span>02 / MONUMENTS</span>
+
+        </div>
+
+        <p
+            class="section-description"
+            data-it="Luoghi straordinari che raccontano la storia delle civiltà."
+            data-en="Extraordinary places that tell the story of civilizations."
+        >
+            Luoghi straordinari che raccontano la storia
+            delle civiltà.
+        </p>
+
+        <div class="cards">
+
+
+            <!-- COLOSSEO -->
+
+            <article class="card" id="colosseo">
+
+                <img
+                    src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1200&q=85"
+                    alt="Colosseo di Roma"
+                >
+
+                <div class="card-info">
+
+                    <span>ROMA, ITALIA</span>
+
+                    <h3>Colosseo</h3>
+
+                    <p
+                        data-it="Simbolo della civiltà romana, il Colosseo è uno degli anfiteatri più celebri al mondo."
+                        data-en="A symbol of Roman civilization, the Colosseum is one of the most famous amphitheatres in the world."
+                    >
+                        Simbolo della civiltà romana, il Colosseo
+                        è uno degli anfiteatri più celebri al mondo.
+                    </p>
+
+                    <a href="https://colosseo.it/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Scopri di più ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- TORRE EIFFEL -->
+
+            <article class="card" id="torre-eiffel">
+
+                <img
+                    src="https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=1200&q=85"
+                    alt="Torre Eiffel di Parigi"
+                >
+
+                <div class="card-info">
+
+                    <span>PARIGI, FRANCIA</span>
+
+                    <h3>Torre Eiffel</h3>
+
+                    <p
+                        data-it="Costruita per l'Esposizione Universale del 1889, è diventata uno dei simboli più riconoscibili della Francia."
+                        data-en="Built for the 1889 World's Fair, it has become one of France's most recognizable landmarks."
+                    >
+                        Costruita per l'Esposizione Universale del 1889,
+                        è diventata uno dei simboli più riconoscibili
+                        della Francia.
+                    </p>
+
+                    <a href="https://www.toureiffel.paris/en"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Scopri di più ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- ACROPOLI -->
+
+            <article class="card" id="acropoli">
+
+                <img
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Parthenon_at_the_Acropolis_of_Athens.jpg?width=1200"
+                    alt="Partenone sull'Acropoli di Atene"
+                >
+
+                <div class="card-info">
+
+                    <span>ATENE, GRECIA</span>
+
+                    <h3>Acropoli di Atene</h3>
+
+                    <p
+                        data-it="L'antica cittadella di Atene custodisce il Partenone, uno dei massimi simboli della civiltà greca."
+                        data-en="The ancient citadel of Athens is home to the Parthenon, one of the greatest symbols of Greek civilization."
+                    >
+                        L'antica cittadella di Atene custodisce
+                        il Partenone, uno dei massimi simboli
+                        della civiltà greca.
+                    </p>
+
+                    <a href="https://www.theacropolismuseum.gr/en"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Scopri di più ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- MUSEI -->
+
+    <section id="museums" class="section content-section">
+
+        <div class="section-heading">
+
+            <h2
+                data-it="I grandi musei."
+                data-en="The great museums."
+            >
+                I grandi musei.
+            </h2>
+
+            <span>03 / MUSEUMS</span>
+
+        </div>
+
+        <p
+            class="section-description"
+            data-it="Un viaggio tra le collezioni e i capolavori custoditi nei musei più importanti del mondo."
+            data-en="A journey through the collections and masterpieces preserved in the world's most important museums."
+        >
+            Un viaggio tra le collezioni e i capolavori custoditi
+            nei musei più importanti del mondo.
+        </p>
+
+
+        <!-- LOUVRE: SCHEDA PRINCIPALE -->
+
+        <article class="wide-card" id="louvre">
+
+            <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Louvre_Museum%2C_Paris_22_June_2014.jpg/1280px-Louvre_Museum%2C_Paris_22_June_2014.jpg"
+                alt="Museo del Louvre a Parigi"
+            >
+
+            <div class="wide-card-info">
+
+                <span>PARIGI, FRANCIA</span>
+
+                <h3>Musée du Louvre</h3>
+
+                <p
+                    data-it="Uno dei musei più visitati al mondo, ospita opere straordinarie come la Gioconda, la Venere di Milo e la Vittoria di Samotracia."
+                    data-en="One of the world's most visited museums, it houses extraordinary works such as the Mona Lisa, the Venus de Milo and the Winged Victory of Samothrace."
+                >
+                    Uno dei musei più visitati al mondo, ospita opere
+                    straordinarie come la Gioconda, la Venere di Milo
+                    e la Vittoria di Samotracia.
+                </p>
+
+                <a href="https://www.louvre.fr/en"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Sito ufficiale ↗
+                </a>
+
+            </div>
+
+        </article>
+
+
+        <!-- ALTRI MUSEI -->
+
+        <div class="cards" style="margin-top: 30px;">
+
+
+            <!-- BRITISH MUSEUM -->
+
+            <article class="card" id="british-museum">
+
+                <img
+                    src="https://www.cfmoller.com/imgintra/img-72234-w957-h700-tD.jpg"
+                    alt="British Museum di Londra"
+                >
+
+                <div class="card-info">
+
+                    <span>LONDRA, REGNO UNITO</span>
+
+                    <h3>British Museum</h3>
+
+                    <p
+                        data-it="Uno dei più importanti musei dedicati alla storia e alle culture del mondo, conserva reperti provenienti da numerose civiltà."
+                        data-en="One of the most important museums dedicated to world history and cultures, it preserves objects from many civilizations."
+                    >
+                        Uno dei più importanti musei dedicati alla
+                        storia e alle culture del mondo, conserva
+                        reperti provenienti da numerose civiltà.
+                    </p>
+
+                    <a href="https://www.britishmuseum.org/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Sito ufficiale ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- MUSEI VATICANI -->
+
+            <article class="card" id="musei-vaticani">
+
+                <img
+                    src="https://vatican.museum/images/w700-f1/storage/app/public/repository/10/4efe29c727644d4ab52da1465cb445b7.jpg"
+                    alt="Galleria delle Carte Geografiche dei Musei Vaticani"
+                >
+
+                <div class="card-info">
+
+                    <span>CITTÀ DEL VATICANO</span>
+
+                    <h3>Musei Vaticani</h3>
+
+                    <p
+                        data-it="Un vasto complesso museale che custodisce capolavori artistici di diverse epoche, tra cui la Cappella Sistina."
+                        data-en="A vast museum complex housing artistic masterpieces from different periods, including the Sistine Chapel."
+                    >
+                        Un vasto complesso museale che custodisce
+                        capolavori artistici di diverse epoche,
+                        tra cui la Cappella Sistina.
+                    </p>
+
+                    <a href="https://www.museivaticani.va/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Sito ufficiale ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- MUSEO DEL PRADO -->
+
+            <article class="card" id="museo-prado">
+
+                <img
+                    src="https://media.triple.guide/triple-cms/c_limit%2Cf_auto%2Ch_2048%2Cw_2048/2eee3f3e-3cf2-4c85-95fd-5fe87880988e.jpeg"
+                    alt="Facciata del Museo del Prado"
+                >
+
+                <div class="card-info">
+
+                    <span>MADRID, SPAGNA</span>
+
+                    <h3>Museo del Prado</h3>
+
+                    <p
+                        data-it="Celebre museo che conserva grandi capolavori della pittura europea, tra cui opere di Velázquez e Goya."
+                        data-en="A renowned museum preserving great masterpieces of European painting, including works by Velázquez and Goya."
+                    >
+                        Celebre museo che conserva grandi capolavori
+                        della pittura europea, tra cui opere di
+                        Velázquez e Goya.
+                    </p>
+
+                    <a href="https://www.museodelprado.es/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Sito ufficiale ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- UFFIZI -->
+
+            <article class="card" id="uffizi">
+
+                <img
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Firenze_Galleria_degli_Uffizi_Esterno_3.jpg/1280px-Firenze_Galleria_degli_Uffizi_Esterno_3.jpg"
+                    alt="Galleria degli Uffizi a Firenze"
+                >
+
+                <div class="card-info">
+
+                    <span>FIRENZE, ITALIA</span>
+
+                    <h3>Galleria degli Uffizi</h3>
+
+                    <p
+                        data-it="Uno dei musei più importanti al mondo per l'arte del Rinascimento, ospita opere di Botticelli, Leonardo e Michelangelo."
+                        data-en="One of the world's most important museums for Renaissance art, it houses works by Botticelli, Leonardo and Michelangelo."
+                    >
+                        Uno dei musei più importanti al mondo per
+                        l'arte del Rinascimento, ospita opere di
+                        Botticelli, Leonardo e Michelangelo.
+                    </p>
+
+                    <a href="https://www.uffizi.it/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Sito ufficiale ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- RIJKSMUSEUM -->
+
+            <article class="card" id="rijksmuseum">
+
+                <img
+                    src="https://dry7pvlp22cox.cloudfront.net/mrt-images-prod/2025/02/04/CbiD/gQRpGNReEU.jpg"
+                    alt="Rijksmuseum di Amsterdam"
+                >
+
+                <div class="card-info">
+
+                    <span>AMSTERDAM, PAESI BASSI</span>
+
+                    <h3>Rijksmuseum</h3>
+
+                    <p
+                        data-it="Museo nazionale dei Paesi Bassi, famoso per la pittura olandese e per capolavori come La ronda di notte."
+                        data-en="The national museum of the Netherlands, famous for Dutch painting and masterpieces such as The Night Watch."
+                    >
+                        Museo nazionale dei Paesi Bassi, famoso per
+                        la pittura olandese e per capolavori come
+                        La ronda di notte.
+                    </p>
+
+                    <a href="https://www.rijksmuseum.nl/en"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Sito ufficiale ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+
+            <!-- MUSÉE D'ORSAY -->
+
+            <article class="card" id="musee-orsay">
+
+                <img
+                    src="https://upload.wikimedia.org/wikipedia/commons/4/46/Main_hall_of_the_Mus%C3%A9e_d%27Orsay_%2830622080150%29.jpg"
+                    alt="Grande sala del Musée d'Orsay"
+                >
+
+                <div class="card-info">
+
+                    <span>PARIGI, FRANCIA</span>
+
+                    <h3>Musée d'Orsay</h3>
+
+                    <p
+                        data-it="Ospitato in una ex stazione ferroviaria, è famoso per le sue collezioni dedicate all'arte del XIX secolo e all'impressionismo."
+                        data-en="Housed in a former railway station, it is famous for its collections dedicated to 19th-century art and Impressionism."
+                    >
+                        Ospitato in una ex stazione ferroviaria,
+                        è famoso per le sue collezioni dedicate
+                        all'arte del XIX secolo e all'impressionismo.
+                    </p>
+
+                    <a href="https://www.musee-orsay.fr/en"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Sito ufficiale ↗
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- MOSTRE -->
+
+    <section id="exhibitions" class="section content-section">
+
+        <div class="section-heading">
+
+            <h2
+                data-it="Mostre ed esposizioni."
+                data-en="Exhibitions and displays."
+            >
+                Mostre ed esposizioni.
+            </h2>
+
+            <span>04 / EXHIBITIONS</span>
+
+        </div>
+
+        <div class="exhibition-box">
+
+            <div>
+
+                <span>CONTEMPORARY ART</span>
+
+                <h3
+                    data-it="L'arte è in continua evoluzione."
+                    data-en="Art is constantly evolving."
+                >
+                    L'arte è in continua evoluzione.
+                </h3>
+
+                <p
+                    data-it="Scopri nuove mostre, artisti e iniziative culturali attraverso il panorama artistico internazionale."
+                    data-en="Discover new exhibitions, artists and cultural initiatives from the international art scene."
+                >
+                    Scopri nuove mostre, artisti e iniziative culturali
+                    attraverso il panorama artistico internazionale.
+                </p>
+
+            </div>
+
+            <a href="https://www.e-flux.com/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Esplora le mostre ↗
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- NEWS -->
+
+    <section id="news" class="section news-section">
+
+        <div class="section-heading">
+
+            <h2
+                data-it="Dal mondo dell'arte."
+                data-en="From the art world."
+            >
+                Dal mondo dell'arte.
+            </h2>
+
+            <span>05 / NEWS</span>
+
+        </div>
+
+        <p
+            data-it="Il mondo della cultura è in continua trasformazione. Rimani aggiornato su mostre, eventi, scoperte e notizie dal panorama artistico internazionale."
+            data-en="The cultural world is constantly changing. Stay up to date with exhibitions, events, discoveries and news from the international art scene."
+        >
+            Il mondo della cultura è in continua trasformazione.
+            Rimani aggiornato su mostre, eventi, scoperte e notizie
+            dal panorama artistico internazionale.
+        </p>
+
+        <a
+            href="https://www.artnews.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-link"
+        >
+            Leggi le ultime notizie ↗
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <a href="#" class="logo">CHRONOS<span>.</span></a>
+
+        <p>
+            ART · HISTORY · CULTURE
+        </p>
+
+        <div class="footer-bottom">
+
+            <span>© 2026 CHRONOS</span>
+
+            <span
+                data-it="Un viaggio attraverso la cultura."
+                data-en="A journey through culture."
+            >
+                Un viaggio attraverso la cultura.
+            </span>
+
+        </div>
+
+    </footer>
+
+
+    <!-- SCRIPTS -->
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
